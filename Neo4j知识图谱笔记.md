@@ -13,6 +13,10 @@
 * unwind
 * with
 * 导入文件:load
+* 去除重复操作:distinct
+* 限制返回个数:limit
+* 跳过个数:ship
+
 ### CQL操作
 * 修改属性名称
 > match(n:CAR) ``SET` `n.new_property ``=` `n.old_property remove n.old_proerty 
