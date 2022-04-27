@@ -9,10 +9,42 @@
 * 删除属性:remove
 * 设置更新:set
 * 联合查询:union
+* 合并查询:merge
 * unwind
 * with
 * 导入文件:load
-
+### CQL操作
+* 修改属性名称
+> match(n:CAR) ``SET` `n.new_property ``=` `n.old_property remove n.old_proerty 
+* 删除关系
+> MATCH p=()-[r:`属于`]->() delete r
+* case条件语句
+> MATCH (n:`DS_运维经验`) with n,
+> case n.db_type
+> when "2101" then "oracle"
+> when "2102" then "mysql"
+> when "2103" then "dm"
+> when "2104" then "postgres/金仓/瀚高"
+> when "2105" then   "sqlserver"
+> when "2106"  then "GS100"
+> when "2108"  then "redis"
+> when "2109"  then   "mongodb"
+> when "2903"  then  "kafka"
+> when "2901"  then  "Patroni"
+> when "2501"  then  "tomcat"
+> when "2502"  then "weblogic"
+> when "2602"  then  "华为存储"
+> end as type_db
+> set n.type_name=type_db 
+* load加载文件
+> load csv with headers from "file:///pg_index_catalog.csv" as line with *,line.param2 as x where x is not null return line
+## Neo4j函数
+* size        获取属性强度
+* toUpper     属性值大写
+* toLower     属性值小写
+* toInteger   字符串转数字
+* date        日期函数
+* localtime   当前本地时间
 
 ## python连接Neo4j API操作
 ### run()
