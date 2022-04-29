@@ -1,7 +1,7 @@
 [参考来源](https://mp.weixin.qq.com/s/BZ5pCo50I3FgRap7ODe_7g)
 查看进程使用端口
 lsof -i:port
-## iptables
+## iptables(CentOS6的防火墙service命令  CentOS7使用系统管理firewalld)
 > 封停一个ip地址
 > iptables -I INPUT -s IP地址 -j DROP(-I:表示添加)
 ***
