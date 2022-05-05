@@ -7,6 +7,6 @@ docker update --restart=always 容器id 或 容器名称
 docker update --restart=no 容器id 或 容器名称
 ***
 
-### mysql5.7数据持久化
+### mysql5.7数据持久化(关闭selinux  否则数据持久化出错)
 ***
 docker  run -idt -p 3306:3306   -v /data/mysql:/var/lib/mysql -v /etc/data/mysql/cnf:/etc/mysql/cond.d  -e MYSQL_ROOT_PASSWORD=123456  --name 别名  镜像ID
