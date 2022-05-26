@@ -1,3 +1,6 @@
+国内安装源安装:pip install -i https://pypi.tuna.tsinghua.edu.cn/simple PyQt5==版本号
+***
+
 有三种窗口
     QMainWin QWidget QDialog
 >     使用场景:
