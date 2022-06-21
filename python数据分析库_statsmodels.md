@@ -1,3 +1,4 @@
+[Statsmodels 中经典的11种时间序列预测方法](https://zhuanlan.zhihu.com/p/410812961)
 # 时间序列模型_ARIMAX
 > ARIMA方法适用于有趋势且无季节性成分的单变量时间序列
 ## 定义模型
