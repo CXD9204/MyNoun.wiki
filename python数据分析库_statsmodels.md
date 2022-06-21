@@ -9,3 +9,7 @@
 yhat = model_fit.predict(len(data), len(data), typ='levels')
 ## 样本数据外预测,预测XXX时间段后的数据大小与趋势
 forecast = model_fit.forecast(20)
+## ARIMAX模型预测pq参数预测
+* import statsmodels.tsa.stattools as st
+* st.arma_order_select_ic(series['used'], ic=["aic", "bic"], max_ar=i, max_ma=j, trend="n")
+> pq参数可以选择aic或者bic,测试训练数据
