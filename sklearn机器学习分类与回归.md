@@ -1,3 +1,32 @@
+# 数据预处理
+* 模块preprocessing：几乎包含数据预处理的所有内容
+* 模块impute：填补缺失值专用
+* 模块feature_selection：包含特征选择的各种方法的实践
+* 模块decomposition：包含降维算法
+* 数据与处理：preprocessing和impute
+## 数据无量纲化
+* 数据的无量纲化可以是线性的，也可以是非线性的。线性的无量纲化包括 中心化 （ Zero-centered 或者Mean  subtraction ）处理和 缩放处理 （ Scale）
+* 中心化的本质是让所有记录减去一个固定值，即让数据样本数据平移到 某个位置。缩放的本质是通过除以一个固定值，将数据固定在某个范围之中，取对数也算是一种缩放处理。
+### preprocessing.MinMaxScaler数据归一化
+ 使用feature_range参数,确定数据归一化取值范围
+* scaler=MinMaxScaler(feature_range=[min,max])  #实例化
+* scaler=scaler.fit(data)  #fit,在这里本质就是生成min(x)和max(x)
+* result=scaler.transform(data)   #通过接口导出结果
+* data1=scaler.inverse_transform(result)  #数据归一化后的结果逆转恢复
+
+### preprocessing.StandardScaler数据标准化
+* 当数据 (x) 按均值 (μ) 中心化后，再按标准差 (σ) 缩放，数据就会服从为均值为 0 ，方差为 1的正态分布（即标准正态分 布），而这个过程，就叫做 数据标准化
+* scaler=StandardScaler()    #实例化
+* scaler.fit(data)   #fit,本质是生成均值和方差
+* scaler.mean_  #查看均值的属性mean_  array([-0.125,  9.   ])
+* scaler.var_   #查看方差的属性var  array([ 0.546875, 35.      ])
+* x_std = scaler.transform(data)    #通过接口导出结果
+* x_std.mean()    #导出的结果是一个数组，用mean()查看均值0
+* x_std.std()     #用std()查看方差，1
+
+## 缺失值
+## 分类特征
+
 # 模型选择
 * 分类问题预测的是类别、标签，一般来说是二分类即（0，1），比如是否下雨,植物分类,商品分类
 * 回归问题预测的是连续的数值，比如股票的价格,房地产价格
