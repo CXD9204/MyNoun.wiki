@@ -1,3 +1,4 @@
+[参考文章](https://blog.csdn.net/colorfully_lu/article/details/121933910)
 # 数据预处理
 * 模块preprocessing：几乎包含数据预处理的所有内容
 * 模块impute：填补缺失值专用
@@ -25,7 +26,19 @@
 * x_std.std()     #用std()查看方差，1
 
 ## 缺失值
+* 数据挖掘之中，常常会有重要的字段缺失值很多，但又不能舍弃字段的情况。因  此，数据预处理中非常重要的一项就是处理缺失值
+* sklearn.impute.SimpleImputer ( missing_values=nan , strategy=’mean’ , fifill_value=None , verbose=0, copy=True )
+* missing_values:告诉SimpleImputer缺失值长啥样
+* strategy:缺失值填补策略:mean 均值填补  median 中值填补  most_frequent众数填补 constant参考值填补
+* fill_value:参数startegy为”constant"的时候可用，可输入字符串或数字表示要填充的值，常用0
+
 ## 分类特征
+* preprocessing.LabelEncoder:标签专用，能够将分类转换为分类数值
+* preprocessing.OrdinalEncoder：特征专用，能够将分类特征转换为分类数值
+* preprocessing.OneHotEncoder：独热编码，创建哑变量
+* preprocessing.Binarizer:处理连续型特征  二值化分段
+> 根据阈值将数据二值化（将特征值设置为 0 或 1 ），用于处理连续型变量。大于阈值的值映射为 1，而小于或等于阈值的值映射为 0 
+
 
 # 模型选择
 * 分类问题预测的是类别、标签，一般来说是二分类即（0，1），比如是否下雨,植物分类,商品分类
