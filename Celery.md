@@ -12,9 +12,23 @@ celery信息机制:
 * 实例化celery,配置中间件
 * @celery.task 注册函数单元
 * 任务单元执行delay()方法,执行任务
-* 保存或调取任务执行情况与结果
+* 任务执行结果返回一个异步结果实例,用以检测任务状态
+* 保存或调取任务执行情况与结果(需要配置后端保存结果,默认不开启结果保存)
+## 配置
+Celery().config_from_object("celeryUtil")配置专门的模块加载celery配置信息<br>
+@celery().task(ignore_result=True) 针对单个任务,忽略保存结果<br>
+celery默认的并发数为当前计算机的 CPU 数，可以通过设置 celery worker-c 项进行自定义设置并发数,最好不要超过CPU数量的2倍
 
-
+## 设计工作流
+将任务调用的签名传递给另外一个进程或其他函数的参数，Celery 提供signature((参数))函数,支持件任务当成参数传递
+group并行任务:<br>
+>     myGroup = group(task1.s(1, 1), task2.s(2, 2), task3.s(3, 3), task4.s(4, 4))
+>     ret = myGroup()  # 执行组任务
+>     print("并发同步执行", ret.get())
+chain并发任务:<br>
+>     myChain = chain(task1.s(1, 1) | task2.s(2) | task3.s(3) | task4.s(4))
+>     ret2 = myChain()  # 执行任务链
+>     print("同步执行", ret2.get())
 ### 后台启动worker
  python -m celery -A task  worker --pool=solo -l info
 ### 启动flower监控
