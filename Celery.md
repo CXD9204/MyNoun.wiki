@@ -31,6 +31,16 @@ chain并发任务:<br>
 >     myChain = chain(task1.s(1, 1) | task2.s(2) | task3.s(3) | task4.s(4))
 >     ret2 = myChain()  # 执行任务链
 >     print("同步执行", ret2.get())
+## 路由规划
+* 在celery配置参数中利用task_routes参数设置一个按名称分配的路由任务队列
+> app.conf.update(
+>     task_routes = {
+>         'proj.tasks.add': {'queue': 'hipri'},
+>     },
+> )
+* 在程序中使用queue参数指定队列:add.apply_async((2, 2), queue='hipri')
+
+
 ### 后台启动worker
  python -m celery -A task  worker --pool=solo -l info
 ### 启动flower监控
