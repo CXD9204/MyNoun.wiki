@@ -20,12 +20,14 @@ Celery().config_from_object("celeryUtil")配置专门的模块加载celery配置
 celery默认的并发数为当前计算机的 CPU 数，可以通过设置 celery worker-c 项进行自定义设置并发数,最好不要超过CPU数量的2倍
 
 ## 设计工作流
-将任务调用的签名传递给另外一个进程或其他函数的参数，Celery 提供signature((参数))函数,支持件任务当成参数传递
-group并行任务:<br>
+将任务调用的签名传递给另外一个进程或其他函数的参数，Celery 提供signature((参数))函数,支持件任务当成参数传递<br>
+group并行任务:
+
 >     myGroup = group(task1.s(1, 1), task2.s(2, 2), task3.s(3, 3), task4.s(4, 4))
 >     ret = myGroup()  # 执行组任务
 >     print("并发同步执行", ret.get())
 chain并发任务:<br>
+
 >     myChain = chain(task1.s(1, 1) | task2.s(2) | task3.s(3) | task4.s(4))
 >     ret2 = myChain()  # 执行任务链
 >     print("同步执行", ret2.get())
