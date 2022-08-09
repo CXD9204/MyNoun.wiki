@@ -23,24 +23,24 @@
 > match(n:CAR) ``SET` `n.new_property ``=` `n.old_property remove n.old_proerty 
 * 删除关系
 > MATCH p=()-[r:`属于`]->() delete r
-* case条件语句
-> MATCH (n:`DS_运维经验`) with n,
-> case n.db_type
-> when "2101" then "oracle"
-> when "2102" then "mysql"
-> when "2103" then "dm"
-> when "2104" then "postgres/金仓/瀚高"
-> when "2105" then   "sqlserver"
-> when "2106"  then "GS100"
-> when "2108"  then "redis"
-> when "2109"  then   "mongodb"
-> when "2903"  then  "kafka"
-> when "2901"  then  "Patroni"
-> when "2501"  then  "tomcat"
-> when "2502"  then "weblogic"
-> when "2602"  then  "华为存储"
-> end as type_db
-> set n.type_name=type_db 
+* case条件语句<br>
+> MATCH (n:`DS_运维经验`) with n,<br>
+> case n.db_type<br>
+> when "2101" then "oracle"<br>
+> when "2102" then "mysql"<br>
+> when "2103" then "dm"<br>
+> when "2104" then "postgres/金仓/瀚高"<br>
+> when "2105" then   "sqlserver"<br>
+> when "2106"  then "GS100"<br>
+> when "2108"  then "redis"<br>
+> when "2109"  then   "mongodb"<br>
+> when "2903"  then  "kafka"<br>
+> when "2901"  then  "Patroni"<br>
+> when "2501"  then  "tomcat"<br>
+> when "2502"  then "weblogic"<br>
+> when "2602"  then  "华为存储"<br>
+> end as type_db<br>
+> set n.type_name=type_db <br>
 * load加载文件
 > load csv with headers from "file:///pg_index_catalog.csv" as line with *,line.param2 as x where x is not null return line
 ## Neo4j函数
