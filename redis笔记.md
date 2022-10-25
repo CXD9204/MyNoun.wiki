@@ -5,5 +5,13 @@
 1. set:属于string数据类型的无序集合,数据唯一
 
 ### string操作
+* get获取字符串
+* set获取字符串
+* getset 获取字符串的value并设置新的value
+* mset 批量设置字符串value
+* mget 批量获取字符串值
+* append key value  在存在的字符串后追加一个value
+
+
 ### hash操作
 ### list操作
