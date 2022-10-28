@@ -1,5 +1,7 @@
 ##  Nginx配置
-worker_connections 65535 设置nginx的最大连接数
+* worker_connections 65535 设置nginx的最大连接数
+* work_process 4 表示运行4个工作进程,一般小于等于CPU核心数
+* worker_cpu_affinity 0001 0010 0100 1000 将工作进程绑定到 CPU
 
 ## 反向代理
 * server {
@@ -54,12 +56,13 @@ location / {
 
 # Nginx优化
 ## nginx响应超时
-proxy_connect_timeout :后端服务器连接的超时时间_发起握手等候响应超时时间
-proxy_read_timeout:连接成功后_等候后端服务器响应时间_其实已经进入后端的排队之中等候处理（也可以说是后端服务器处理请求的时间）
-proxy_send_timeout :后端服务器数据回传时间_就是在规定时间之内后端服务器必须传完所有的数据
-keepalive_timeout 60;
-underscores_in_headers on  识别下划线
-client_max_body_size 8m  设置nginx上传文件大小
+* proxy_connect_timeout :后端服务器连接的超时时间_发起握手等候响应超时时间
+* proxy_read_timeout:连接成功后_等候后端服务器响应时间_其实已经进入后端的排队之中等候处理（也可以说是后端服务器处理请求的时间）
+* proxy_send_timeout :后端服务器数据回传时间_就是在规定时间之内后端服务器必须传完所有的数据
+* keepalive_timeout 60;
+* underscores_in_headers on  识别下划线
+* client_max_body_size 8m  设置nginx上传文件大小
+* nginx最大的反向代理数= worker_processes * worker_connections/4
 
 
 
