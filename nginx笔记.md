@@ -2,10 +2,49 @@
 worker_connections 65535 设置nginx的最大连接数
 
 ## 反向代理
+* server {
+* : listen          80;
+* : server_name     www.domain2.com;
+* : access_log      logs/domain2.access.log main;
+* : location / {
+* : index index.html;
+* : root  /var/www/domain2.com/htdocs;
+* : }
+* : }
+
 
 ## 负载均衡
+*  http {
+*   upstream myproject {
+*   server 127.0.0.1:8000 weight=3; weight表示访问权重
+*   server 127.0.0.1:8001;
+*   server 127.0.0.1:8002;
+*   server 127.0.0.1:8003;
+*   }
+
+*   server {
+*   listen 80;
+*   server_name www.domain.com;
+*   location / {
+*   proxy_pass http://myproject;
+*   }
+*   }
+*  }
+
 ## 限制请求
+location / {
+: deny    192.168.1.1;
+: allow   192.168.1.0/24;
+: allow   10.1.1.0/16;
+: deny    all;
+}
+模块内设置关键字:allow和deny 允许或拒绝某些请求
 ## 请求限制
+1. limit_req_zone  $binary_remote_addr  zone=one:10m   rate=1r/s;
+1. 会话状态分配 10MB 作为称为“一”的区域，并且该区域的平均查询速度限制为每秒 1 个请求
+1.  location /search/ {
+1.             limit_req   zone=one  burst=5;}
+1. 指定search目录下该区域请求速率和最大可能的请求突发量,如果不需要限制突发延迟内的超额请求，则应使用 nodelay
 
 ## 并发限制
 1. limit_zone   one  $binary_remote_addr  10m
