@@ -16,6 +16,9 @@
 * 导入文件:load
 * 去除重复操作:distinct
 * 限制返回个数:limit
+* 开始:starts with
+* 结束: ends with
+* 包含: contains 
 * 跳过个数:ship
 
 ### CQL操作
@@ -43,19 +46,22 @@
 > set n.type_name=type_db <br>
 * load加载文件
 > load csv with headers from "file:///pg_index_catalog.csv" as line with *,line.param2 as x where x is not null return line
+> MATCH (n:`指标`) ,(m:`运维经验`) where n.指标名称=m.`指标项` and toLower(n.from_id) contains toLower(m.object_type)  return n.指标ID,n.指标名称,m.指标项,m.object_type,n.from_id
 ## Neo4j函数
 * size        获取属性强度
 * toUpper     属性值大写
 * toLower     属性值小写
 * toInteger   字符串转数字
+* toString    数值类型转字符串
 * date        日期函数
 * localtime   当前本地时间
 
 ## python连接Neo4j API操作
 ### run()
-
+执行cql语句
 ### values()
 ### data()
+返回一个列表字典[{}]
 ### single()
 ### peek
 ### file() 返回文件的绝对路径
